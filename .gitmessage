@@ -1,0 +1,23 @@
+# <type>(<file>): <short summary>
+#
+# <details: what and why>
+#
+# Refs: #<issue number>
+#
+# ---------------------------------------------------------------
+# Types:
+#   test    new or changed tests
+#   ci      GitHub Actions or Coveralls
+#   config  package.json, .c8rc.json, .mocharc.json
+#   docs    README, issue template, report material
+#   fix     fix a mistake in our own tests (not in src)
+#
+# Examples:
+#   test(clamp): add self-designed tests CL-01 to CL-09
+#   test(chunk): add AI-generated tests from Copilot
+#   ci: send coverage to Coveralls even when tests fail
+#
+# Rules:
+#   - summary under 60 characters
+#   - start with a lowercase verb, no full stop at the end
+#   - lines starting with # are removed by Git
