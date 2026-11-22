@@ -1,0 +1,7 @@
+{
+  "all": true,
+  "include": ["src/add.js", "src/toNumber.js", "src/reduce.js", "src/filter.js", "src/map.js",
+              "src/chunk.js", "src/divide.js", "src/ceil.js", "src/isEmpty.js", "src/clamp.js"],
+  "exclude": ["src/.internal/**", "test/**"],
+  "reporter": ["text", "lcov", "html"]
+}
