@@ -5,21 +5,21 @@ import chunk from '../src/chunk.js'
 describe('chunk.js - self-designed tests (Part 1 plan, Appendix E)', () => {
 
   // CH-01: Check the example from the code comment
-  it('CH-01: should split an array into groups of the specified size', () => {
+  it('CH-01: should split an array into groups of the specified size (#1)', () => {
     const result = chunk(['a', 'b', 'c', 'd'], 2)
 
     expect(result).to.deep.equal([['a', 'b'], ['c', 'd']])
   })
 
   // CH-02: Check that the last group gets the remaining items
-  it('CH-02: should put remaining items in the last group', () => {
+  it('CH-02: should put remaining items in the last group (#1, #2)', () => {
     const result = chunk(['a', 'b', 'c', 'd'], 3)
 
     expect(result).to.deep.equal([['a', 'b', 'c'], ['d']])
   })
 
   // CH-03: Check that size 1 is used when no size is given
-  it('CH-03: should use size 1 when no size is specified', () => {
+  it('CH-03: should use size 1 when no size is specified (#1)', () => {
     const result = chunk(['a', 'b', 'c'])
 
     expect(result).to.deep.equal([['a'], ['b'], ['c']])
@@ -33,7 +33,7 @@ describe('chunk.js - self-designed tests (Part 1 plan, Appendix E)', () => {
   })
 
   // CH-05: Check a list shorter than one page
-  it('CH-05: should return one group when the array is shorter than the size', () => {
+  it('CH-05: should return one group when the array is shorter than the size (#2)', () => {
     const result = chunk([1, 2, 3], 5)
 
     expect(result).to.deep.equal([[1, 2, 3]])
@@ -61,7 +61,7 @@ describe('chunk.js - self-designed tests (Part 1 plan, Appendix E)', () => {
   })
 
   // CH-09: Check our Scenario 1 case
-  it('CH-09: should correctly split a list of 230 products into 12 groups', () => {
+  it('CH-09: should correctly split a list of 230 products into 12 groups (#1, #2)', () => {
     const products = Array.from({ length: 230 }, (_, i) => i + 1)
 
     const result = chunk(products, 20)
