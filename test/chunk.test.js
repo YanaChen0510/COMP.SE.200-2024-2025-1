@@ -125,7 +125,7 @@ describe('chunk.js - AI-generated tests (Copilot)', () => {
     expect(chunk([1, 2, 3], -1)).to.deep.equal([])
   })
 
-  it('CH-AI-10: converts fractional size to intege (#1, #2)', () => {
+  it('CH-AI-10: converts fractional size to integer (#1, #2)', () => {
     expect(chunk([1, 2, 3, 4, 5], 2.9))
       .to.deep.equal([[1, 2], [3, 4], [5]])
   })
