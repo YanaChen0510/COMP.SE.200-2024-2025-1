@@ -17,7 +17,7 @@ describe('add.js – unit tests', () => {
     expect(add(-3, 5)).to.equal(2)
   })
 
-  it('AD-04: adds two negative numbers (#4)', () => {
+  it('AD-04: adds two negative numbers', () => {
     expect(add(-2, -4)).to.equal(-6)
   })
 
@@ -57,7 +57,7 @@ describe('add.js – unit tests', () => {
     expect(add(null, 5)).to.equal(5)
   })
 
-  it('AD-14: returns a number for a numeric string, as @returns {number} says', () => {
+  it('AD-14: returns a number for a numeric string, as @returns {number} says  (#4)', () => {
     // Scenario 2: a quantity or price typed by the user is a string.
     // The comment promises a number, so the cart total must stay a number.
     expect(add('6', 4)).to.be.a('number')
