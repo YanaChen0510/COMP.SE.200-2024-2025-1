@@ -17,7 +17,7 @@ describe('add.js – unit tests', () => {
     expect(add(-3, 5)).to.equal(2)
   })
 
-  it('AD-04: adds two negative numbers', () => {
+  it('AD-04: adds two negative numbers (#4)', () => {
     expect(add(-2, -4)).to.equal(-6)
   })
 

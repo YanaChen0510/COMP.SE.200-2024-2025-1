@@ -27,15 +27,15 @@ describe('filter.js – unit tests', () => {
     expect(filter([1, 2, 3], () => true)).to.deep.equal([1, 2, 3])
   })
 
-  it('FI-04: returns [] when no element matches', () => {
+  it('FI-04: returns [] when no element matches (#3)', () => {
     expect(filter([1, 2, 3], () => false)).to.deep.equal([])
   })
 
-  it('FI-05: returns [] for an empty array', () => {
+  it('FI-05: returns [] for an empty array (#3)', () => {
     expect(filter([], () => true)).to.deep.equal([])
   })
 
-  it('FI-06: returns [] when the array is null', () => {
+  it('FI-06: returns [] when the array is null (#3)', () => {
     expect(filter(null, () => true)).to.deep.equal([])
   })
 
@@ -84,7 +84,7 @@ describe('filter.js – unit tests', () => {
     expect(result[14]).to.deep.equal({ id: 15, price: 15 })
   })
 
-  it('FI-12: Scenario 1, returns [] when the price limit removes every product', () => {
+  it('FI-12: Scenario 1, returns [] when the price limit removes every product (#3)', () => {
     const products = [{ name: 'Manuka honey', price: 29.90, category: 'Honey' }]
     expect(filter(products, (p) => p.price <= 15)).to.deep.equal([])
   })
