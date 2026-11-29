@@ -81,3 +81,61 @@ describe('chunk.js - self-designed tests (Part 1 plan, Appendix E)', () => {
   })
 
 })
+
+
+
+describe('chunk.js - AI-generated tests (Copilot)', () => {
+  it('CH-AI-01: splits array into equal sized chunks (#1)', () => {
+    expect(chunk(['a', 'b', 'c', 'd'], 2))
+      .to.deep.equal([['a', 'b'], ['c', 'd']])
+  })
+
+  it('CH-AI-02: keeps remainder in last chunk (#1, #2)', () => {
+    expect(chunk(['a', 'b', 'c', 'd'], 3))
+      .to.deep.equal([['a', 'b', 'c'], ['d']])
+  })
+
+  it('CH-AI-03: uses size 1 by default (#1)', () => {
+    expect(chunk(['a', 'b', 'c']))
+      .to.deep.equal([['a'], ['b'], ['c']])
+  })
+
+  it('CH-AI-04: returns one chunk when size exceeds length (#2)', () => {
+    expect(chunk([1, 2, 3], 10))
+      .to.deep.equal([[1, 2, 3]])
+  })
+
+  it('CH-AI-05: returns empty array for empty input array', () => {
+    expect(chunk([], 2)).to.deep.equal([])
+  })
+
+  it('CH-AI-06: returns empty array for null input', () => {
+    expect(chunk(null, 2)).to.deep.equal([])
+  })
+
+  it('CH-AI-07: returns empty array for undefined input', () => {
+    expect(chunk(undefined, 2)).to.deep.equal([])
+  })
+
+  it('CH-AI-08: returns empty array when size is zero', () => {
+    expect(chunk([1, 2, 3], 0)).to.deep.equal([])
+  })
+
+  it('CH-AI-09: returns empty array when size is negative', () => {
+    expect(chunk([1, 2, 3], -1)).to.deep.equal([])
+  })
+
+  it('CH-AI-10: converts fractional size to intege (#1, #2)', () => {
+    expect(chunk([1, 2, 3, 4, 5], 2.9))
+      .to.deep.equal([[1, 2], [3, 4], [5]])
+  })
+
+  it('CH-AI-11: handles string size that can be converted to number (#1)', () => {
+    expect(chunk([1, 2, 3, 4], '2'))
+      .to.deep.equal([[1, 2], [3, 4]])
+  })
+
+  it('CH-AI-12: returns empty array for NaN size', () => {
+    expect(chunk([1, 2, 3], NaN)).to.deep.equal([])
+  })
+})
