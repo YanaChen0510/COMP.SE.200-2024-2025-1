@@ -16,7 +16,7 @@ Put all tests in one describe block and give each test a short name that says wh
 
 Here is the source code of src/chunk.js:
 
-
+[The full content of src/chunk.js was pasted here.]
 
 2. Raw AI output (paste everything, do not edit):
 
@@ -83,7 +83,7 @@ describe('chunk', () => {
 3. Time:
    - Writing the prompt and getting the answer: 1 min
    - Fixing the code so it runs: 2 min
-   - (For comparison) our own CH-01 to CH-09 took: 42 min
+   - (For comparison) our own CH-01 to CH-09 took: 42 min (coding only. Designing the cases in Part 1 took extra time.)
 
 4. Changes I made and why:
 Removed the two import lines (already at the top of the file). Renamed the describe block and added IDs CH-AI-01 to CH-AI-12 to follow our naming rules. No expected results were changed.
@@ -96,6 +96,8 @@ Removed the two import lines (already at the top of the file). Renamed the descr
 
 6. Observations:
    - Where did the AI take its expected results from? (@example / lodash / the current code / guess)
-   - Wrong or useless tests:
-   - Cases the AI had that we did not have:
+   Mostly from the documentation comment and from lodash behaviour, not from the current code. CH-AI-01 and CH-AI-02 are the two @example lines of chunk.js. CH-AI-03 follows the default value `size = 1` in the function signature. CH-AI-04, CH-AI-10 and CH-AI-11 match how lodash chunk works. If the AI had taken its expected results from the loop in the code, it would have expected [['c', 'd'], undefined] and the bugs would have stayed hidden. It did not do this, so its tests found both bugs.
+   - Wrong or useless tests: No test has a wrong expected result.
+   - Cases the AI had that we did not have:undefined as the list (CH-AI-07), negative size (CH-AI-09), fractional size (CH-AI-10), size as a string (CH-AI-11) and NaN as size (CH-AI-12). These are invalid or unusual sizes that we did not think of.
    - Cases we had that the AI did not have:
+   CH-04, a list that fills exactly one page. This is an important boundary value. CH-09, our Scenario 1 case with 230 products and pages of 20. It also checks that every product is still there after paging. The AI did not know the store, so it could not make this test.
