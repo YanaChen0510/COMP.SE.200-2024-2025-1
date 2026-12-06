@@ -110,4 +110,30 @@ describe('clamp.js - AI-generated tests (Copilot)', () => {
   it('CL-AI-13: returns NaN for null input', () => {
     expect(clamp(null, 0, 10)).to.be.NaN;
   });
+})
+
+
+describe('clamp.js - extra tests for coverage (added in Part 2)', () => {
+
+  // CL-10: Check a lower limit that is not a number (it should be used as 0)
+  it('CL-10: should use 0 when the lower limit is not a number (#5)', () => {
+    const result = clamp(5, NaN, 10)
+
+    expect(result).to.equal(5)
+  })
+
+  // CL-11: Check an upper limit that is not a number (it should be used as 0)
+  it('CL-11: should use 0 when the upper limit is not a number', () => {
+    const result = clamp(5, 0, NaN)
+
+    expect(result).to.equal(0)
+  })
+
+  // CL-12: Check when the lower and upper limits are the same
+  it('CL-12: should return the limit when lower and upper are the same', () => {
+    const result = clamp(5, 5, 5)
+
+    expect(result).to.equal(5)
+  })
+
 });
