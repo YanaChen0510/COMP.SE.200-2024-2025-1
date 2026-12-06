@@ -67,3 +67,47 @@ describe('clamp.js - self-designed tests (Part 1 plan, Appendix E)', () => {
   })
 
 })
+
+describe('clamp.js - AI-generated tests (Copilot)', () => {
+  it('CL-AI-01: returns value when inside range (#5)', () => {
+    expect(clamp(5, 0, 10)).to.equal(5);
+  });
+  it('CL-AI-02: returns min when value is below range', () => {
+    expect(clamp(-5, 0, 10)).to.equal(0);
+  });
+  it('CL-AI-03: returns max when value is above range (#5)', () => {
+    expect(clamp(15, 0, 10)).to.equal(10);
+  });
+  it('CL-AI-04: keeps value equal to min boundary', () => {
+    expect(clamp(0, 0, 10)).to.equal(0);
+  });
+  it('CL-AI-05: keeps value equal to max boundary (#5)', () => {
+    expect(clamp(10, 0, 10)).to.equal(10);
+  });
+  it('CL-AI-06: handles negative ranges (#5)', () => {
+    expect(clamp(-7, -10, -5)).to.equal(-7);
+  });
+  it('CL-AI-07: clamps below negative range', () => {
+    expect(clamp(-20, -10, -5)).to.equal(-10);
+  });
+  it('CL-AI-08: clamps above negative range (#5)', () => {
+    expect(clamp(0, -10, -5)).to.equal(-5);
+  });
+  it('CL-AI-09: handles decimal values (#5)', () => {
+    expect(clamp(2.5, 0, 5)).to.equal(2.5);
+  });
+  it('CL-AI-10: returns NaN for NaN input', () => {
+    expect(clamp(NaN, 0, 10)).to.be.NaN;
+  });
+  it('CL-AI-11: returns NaN for non-numeric string', () => {
+    expect(clamp('abc', 0, 10)).to.be.NaN;
+  });
+  it('CL-AI-12: returns NaN for undefined input', () => {
+    expect(clamp(undefined, 0, 10)).to.be.NaN;
+  });
+  // NOTE: the AI expected a wrong result here. +null is 0 in JavaScript,
+  // so clamp(null, 0, 10) should return 0, not NaN. See AI log section 5.
+  it('CL-AI-13: returns NaN for null input', () => {
+    expect(clamp(null, 0, 10)).to.be.NaN;
+  });
+});
