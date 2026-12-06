@@ -1,7 +1,7 @@
 import { expect } from 'chai'
 import clamp from '../src/clamp.js'
 
-describe('clamp.js - self-designed tests (Part 1 plan, Appendix E)', () => {
+describe('clamp.js - unit tests (Part 1 plan, Appendix E)', () => {
 
   // CL-01: Check the first example from the code comment
   it('CL-01: should return the lower limit for a value below the range', () => {

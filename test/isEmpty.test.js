@@ -1,7 +1,7 @@
 import { expect } from 'chai'
 import isEmpty from '../src/isEmpty.js'
 
-describe('isEmpty.js - self-designed tests', () => {
+describe('isEmpty.js - unit tests', () => {
 
   // IE-01: Check null (example from the code comment)
   it('IE-01: should return true for null', () => {

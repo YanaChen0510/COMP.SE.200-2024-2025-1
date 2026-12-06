@@ -1,7 +1,7 @@
 import { expect } from 'chai'
 import divide from '../src/divide.js'
 
-describe('divide.js - self-designed tests', () => {
+describe('divide.js - unit tests', () => {
 
   // DI-01: Check the example from the code comment
   it('DI-01: should divide 6 by 4 (#6)', () => {

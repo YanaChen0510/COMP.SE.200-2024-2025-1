@@ -1,7 +1,7 @@
 import { expect } from 'chai'
 import ceil from '../src/ceil.js'
 
-describe('ceil.js - self-designed tests', () => {
+describe('ceil.js - unit tests', () => {
 
   // CE-01: Check the first example from the code comment
   it('CE-01: should round 4.006 up to 5', () => {
